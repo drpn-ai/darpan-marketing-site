@@ -12,7 +12,7 @@ export function Close() {
           </span>
         </>
       }
-      link={{ href: '/tour', label: 'Watch the three-minute tour' }}
+      link={{ href: '/tour', label: 'Watch the four-minute tour' }}
     />
   )
 }

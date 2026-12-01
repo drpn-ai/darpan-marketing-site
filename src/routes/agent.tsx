@@ -207,7 +207,7 @@ function AgentPage() {
 
       <PageClose
         title="Teach it once, and wake up to answers every day."
-        link={{ href: '/tour', label: 'Watch the three-minute tour' }}
+        link={{ href: '/tour', label: 'Watch the four-minute tour' }}
       />
     </VlPage>
   )

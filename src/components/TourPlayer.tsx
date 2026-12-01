@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 
 // The tour: the product video plus its stops. Each stop is one of the video's
-// own numbered captions, at the second it appears (read from the v4 video,
-// public/video/darpan-demo.mp4, 2:38). Pick a stop to jump there; the stop
-// being shown lights up as the video plays.
-// preload="none" keeps the 8.6 MB file off the wire until someone presses play
+// own numbered captions, at the second it appears (read from the v10 Eighth
+// House video, public/video/darpan-demo.mp4, 3:49). Pick a stop to jump there;
+// the stop being shown lights up as the video plays.
+// preload="none" keeps the 8.4 MB file off the wire until someone presses play
 // or picks a stop; the poster carries the first impression. No audio track.
 const ACTS = [
   {
@@ -13,43 +13,53 @@ const ACTS = [
     stops: [
       { t: 7, n: '01', p: 'Start a new audit. It begins empty.' },
       {
-        t: 18,
+        t: 24,
         n: '02',
-        p: 'Tell the agent how your business should run, in your own words.',
+        p: 'Tell the agent how the business should run, in your own words.',
       },
-      { t: 36, n: '03', p: 'Nothing changes until a person approves.' },
+      { t: 44, n: '03', p: 'Nothing changes until a person approves.' },
       {
-        t: 53,
+        t: 65,
         n: '04',
-        p: 'Then the rest of the order: shipping, returns, exchanges.',
+        p: 'Then what happens after the sale: refunds and exchanges.',
       },
-      { t: 84, n: '05', p: 'Tell it when to run.' },
+      {
+        t: 88,
+        n: '05',
+        p: 'You name the runs each check reads. The agent never invents an id.',
+      },
+      { t: 144, n: '06', p: 'And when it runs.' },
     ],
   },
   {
     k: 'Act two',
-    name: 'A real month, checked',
+    name: 'The next morning',
     stops: [
       {
-        t: 101,
-        n: '06',
-        p: 'Every statement, checked against the storefront, order system and ERP.',
-      },
-      {
-        t: 109,
+        t: 166,
         n: '07',
-        p: 'Each break sits under its cause, with its owner and the fix.',
+        p: 'Every statement, checked against Shopify, HotWax and NetSuite.',
       },
-      { t: 123, n: '08', p: 'Drift no one would catch by hand.' },
+      { t: 170, n: '08', p: 'Each break sits under its cause.' },
       {
-        t: 135,
+        t: 178,
         n: '09',
+        p: 'Open one: both systems side by side, what to do, and who does it.',
+      },
+      {
+        t: 189,
+        n: '10',
+        p: "NetSuite's engraving field stops at 40 characters.",
+      },
+      {
+        t: 204,
+        n: '11',
         p: 'Every system, one list, each break with an owner.',
       },
       {
-        t: 146,
-        n: '10',
-        p: 'It shows what it checked, so a quiet day can be trusted.',
+        t: 219,
+        n: '12',
+        p: 'It shows what it checked, so a quiet morning can be trusted.',
       },
     ],
   },
@@ -58,7 +68,7 @@ const ACTS = [
 const STOPS = ACTS.flatMap((act, ai) =>
   act.stops.map((s) => ({ ...s, act: ai })),
 )
-const END = 158 // the video's length in seconds
+const END = 229 // the video's length in seconds
 const endOf = (i: number) => STOPS[i + 1]?.t ?? END
 
 const clock = (t: number) =>
@@ -108,7 +118,7 @@ export function TourPlayer() {
         poster="/video/darpan-demo-poster.jpg"
         width={1920}
         height={1080}
-        aria-label="Darpan demo: a team tells Darpan's agent how its business should run, approves the checks it drafts and sets when they run; then a real month is checked and every break is listed under its cause with its owner"
+        aria-label="Darpan demo: a team tells Darpan's agent how its business should run, approves the checks it drafts and sets when they run; the next morning every system is checked and every break is listed under its cause with its owner"
       >
         <source src="/video/darpan-demo.mp4" type="video/mp4" />
       </video>
@@ -175,7 +185,7 @@ export function TourPlayer() {
             </>
           ) : (
             <>
-              <span className="vl-tour-now-k">10 stops · 2:38</span>
+              <span className="vl-tour-now-k">12 stops · 3:49</span>
               Press play, or pick any stop on the bar.
             </>
           )}
@@ -192,7 +202,7 @@ export function TourPlayer() {
       </div>
 
       <figcaption className="vl-demo-fine">
-        From a brand that runs Darpan; names and ids changed. No sound.
+        Demo company. Every name and number invented. No sound.
       </figcaption>
     </figure>
   )

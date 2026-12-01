@@ -41,7 +41,7 @@ function WorksWithPage() {
                 Talk to us <span className="arr">&rarr;</span>
               </a>
               <a className="vl-textlink" href="/tour">
-                Watch the three-minute tour <span aria-hidden>&rarr;</span>
+                Watch the four-minute tour <span aria-hidden>&rarr;</span>
               </a>
             </div>
             <HeroFacts
@@ -118,7 +118,7 @@ function WorksWithPage() {
       </section>
       <PageClose
         title="See your systems side by side."
-        link={{ href: '/tour', label: 'Watch the three-minute tour' }}
+        link={{ href: '/tour', label: 'Watch the four-minute tour' }}
       />
     </VlPage>
   )

@@ -127,7 +127,7 @@ function WritingIndexPage() {
       </section>
       <PageClose
         title="Let Darpan run these checks for you."
-        link={{ href: '/tour', label: 'Watch the three-minute tour' }}
+        link={{ href: '/tour', label: 'Watch the four-minute tour' }}
       />
     </VlPage>
   )

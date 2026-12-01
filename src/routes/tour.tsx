@@ -11,7 +11,7 @@ export const Route = createFileRoute('/tour')({
     pageHead(
       '/tour',
       'Tour — Darpan',
-      'A ten-stop tour of Darpan in under three minutes: a team tells the agent how its business should run, approves the checks, and a real month is checked, every break listed with its owner.',
+      'A twelve-stop tour of Darpan in under four minutes: a team tells the agent how its business should run and approves the checks, and the next morning every break is listed with its owner.',
     ),
 })
 
@@ -27,7 +27,7 @@ function TourPage() {
               Watch Darpan find every break.
             </h1>
             <p className="vl-lede">
-              Ten stops in under three minutes. Pick one to jump straight to it.
+              Twelve stops in under four minutes. Pick one to jump straight to it.
             </p>
             <div className="vl-hero-cta">
               <a className="vl-cta" href={WALKTHROUGH_HREF}>
