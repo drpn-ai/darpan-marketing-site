@@ -138,7 +138,7 @@ export const PAGES = [
       'Watch Darpan find every break.',
       'Pick one to jump straight to it.',
       'Press play, or pick any stop on the bar.',
-      'From a brand that runs Darpan; names and ids changed.',
+      'Demo company. Every name and number invented.',
       'Talk to us',
     ],
   },
