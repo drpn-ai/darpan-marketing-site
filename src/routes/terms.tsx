@@ -4,12 +4,7 @@ import { pageHead } from '@/data/site'
 
 export const Route = createFileRoute('/terms')({
   component: TermsPage,
-  head: () =>
-    pageHead(
-      '/terms',
-      'Terms — Darpan',
-      'Terms of use for Darpan.',
-    ),
+  head: () => pageHead('/terms', 'Terms — Darpan', 'Terms of use for Darpan.'),
 })
 
 function TermsPage() {
