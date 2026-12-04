@@ -1,6 +1,8 @@
 [build]
   command = "vite build"
   publish = "dist/client"
+  # Skip the build (and its credits) when a push changes only docs/ (daily briefs, strategy notes).
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)docs'"
 
 # The build prerenders every page to static HTML (see vite.config.ts). TanStack
 # Start's prerenderer spins up a local server and fetches itself over
