@@ -31,6 +31,202 @@ export type Article = {
 
 const articles: Article[] = [
   {
+    slug: 'one-way-vs-two-way-sync-explained',
+    title: 'One-way or two-way sync? First decide which system wins',
+    description:
+      "One-way sync copies changes from a source to a target and never back. Two-way sync copies changes in both directions, so it needs a rule for the moment both systems edit the same record. This guide explains the difference in plain terms and argues for deciding ownership first: one owner per field, chosen where the fact is created. It covers conflict rules (last write wins, source priority, flag for review), echoes, why inventory drifts when a sync copies whole counts instead of changes (with a worked example), how to build a field ownership table, what a write-back is, and a short routine for checking that synced systems still line up after a run or an outage.",
+    keywords: [
+      'one-way vs two-way sync',
+      'two-way sync explained',
+      'bidirectional sync conflicts',
+      'source of truth for inventory pos or shopify',
+      'sync square inventory with shopify source of truth',
+      'last write wins sync conflict',
+      'inventory drift two-way sync',
+      'field ownership data sync',
+      'integration write-back',
+      'check synced systems match',
+    ],
+    lead: "A merchant asked [r/shopify](https://reddit.com/r/shopify/comments/1vz39ii/what_is_the_best_way_to_sync_square_inventory/) two questions in one breath: what is the best way to sync their Square POS inventory with Shopify, and which one should be the source of truth? Threads like that tend to fill up with app names. The second question is the one that decides whether the sync works. A sync copies data. It cannot tell which copy is right, so you have to tell it, field by field, before you choose a direction. This guide explains one-way and two-way sync in plain terms, shows where each one drifts, works through an inventory example, and ends with a short routine for checking that your systems still line up.",
+    blocks: [
+      { t: 'h2', text: 'What is the difference between one-way and two-way sync?' },
+      {
+        t: 'p',
+        text: "One-way sync copies changes from one system to another and never back. The source owns the data and the target shows a copy. If someone edits the copy, the next run either overwrites the edit or leaves it stranded in the target. Which of those happens depends on the tool.",
+      },
+      {
+        t: 'p',
+        text: "Two-way sync, also called bidirectional sync, copies changes in both directions. Either system can edit a record and the sync carries the edit across. That sounds like the flexible choice, and for some data it is. It also brings a problem one-way sync never has. Two people can edit the same record between runs, and the sync has to keep one value.",
+      },
+      {
+        t: 'table',
+        head: ['', 'One-way', 'Two-way'],
+        rows: [
+          ['Who can edit', 'Only the source', 'Either system'],
+          ['On a conflict', 'No conflict is possible; the source wins by design', 'The tool applies a rule: last write wins, a fixed priority, or a flag for a person'],
+          ['Typical use', 'Catalog from ERP to storefront; orders from storefront to ERP', 'Customer contact details, tags and notes that both teams edit'],
+          ['How it drifts', 'Edits made in the target are lost or never travel back', 'Conflicting edits, stale copies sent back, and echoes'],
+          ['How to check it', 'Compare the target to the source', 'Compare both sides, and know which rule settled each conflict'],
+        ],
+      },
+      { t: 'h2', text: 'Why decide which system wins before you choose a direction?' },
+      {
+        t: 'p',
+        text: "Because two-way sync does not remove the need for an owner. It moves the owner into a conflict rule. When the storefront and the POS both change a record, something decides which value stays. If you did not pick that rule, the tool's default picked it for you.",
+      },
+      {
+        t: 'p',
+        text: "The useful unit is the field, not the system. A storefront is usually the right owner for product descriptions and online prices. An ERP or inventory system usually owns cost and stock on hand. Accounting owns whether an invoice was paid. Once every field has one owner, most “two-way” setups turn out to be several one-way flows running in opposite directions. That is easier to reason about and much easier to check.",
+      },
+      {
+        t: 'callout',
+        kind: 'tip',
+        text: 'Write the ownership down before you configure any connector. Use one row per field with three columns: the owner, the systems that read it, and how often it moves. A row with two owners is where your conflicts will come from.',
+      },
+      { t: 'h2', text: 'What happens when both systems change the same record?' },
+      {
+        t: 'p',
+        text: "Between two runs, a record can change on both sides. A customer updates their address in the storefront while a support agent corrects the same address in the help desk. At the next run the sync finds two different values and applies its rule. Three rules are common.",
+      },
+      {
+        t: 'ul',
+        items: [
+          'Last write wins. The newest edit stays. It is simple, and it depends on both systems keeping comparable timestamps.',
+          'Source priority. One system always wins for this field. It is predictable, and it amounts to naming an owner.',
+          'Flag for review. The sync holds the record and asks a person. It is the safest rule for money and stock and the slowest for everything else.',
+        ],
+      },
+      {
+        t: 'p',
+        text: "A second failure is called an echo. System A sends a change to B. B records it as a new change of its own and sends it back to A. A well-built connector marks the changes it wrote and skips them on the way back. A weaker one can bounce the same update between the two systems, or carry an older copy back over a newer edit.",
+      },
+      { t: 'h2', text: 'Why does inventory drift under two-way sync?' },
+      {
+        t: 'p',
+        text: "Stock is the field where two-way sync is hardest. Both channels sell from one shelf, so both want to change the number. The trouble starts when the sync copies the whole quantity instead of the change that produced it.",
+      },
+      { t: 'h3', text: 'A worked example: one tote, two channels' },
+      {
+        t: 'p',
+        text: "A shop sells a canvas tote online and in its store. The storefront and the POS each keep a stock count, and a two-way sync copies the quantity between them every five minutes. At 10:00 both systems show 10 totes and 10 are on the shelf.",
+      },
+      {
+        t: 'table',
+        head: ['Time', 'What happened', 'Storefront', 'POS', 'Really available'],
+        rows: [
+          ['10:00', 'Sync runs and everything matches', '10', '10', '10'],
+          ['10:02', 'One tote sells online', '9', '10', '9'],
+          ['10:03', 'One tote sells in the store', '9', '9', '8'],
+          ['10:05', 'Sync copies each count to the other side', '9', '9', '8'],
+        ],
+      },
+      {
+        t: 'p',
+        text: "At 10:05 the sync copies 9 to the POS and 9 to the storefront. Each system had subtracted its own sale, and neither ever heard about the other one. Both now show 9 while only 8 totes are left. Nothing failed and no error appeared. Repeat that across a busy Saturday and the storefront will sell a tote the shop no longer has.",
+      },
+      {
+        t: 'p',
+        text: 'There are two clean fixes.',
+      },
+      {
+        t: 'ol',
+        items: [
+          "Sync the change, not the count. Each side sends “minus one” along with the id of the sale. Both systems apply both changes and land on 8. The sale id lets a system skip a change it has already applied.",
+          'Give stock one owner. The storefront and the POS each report their sales to one inventory system. That system subtracts both sales and sends 8 back out to both channels in a single direction. This hub design is also easier to check, because there is one number to compare everything against.',
+        ],
+      },
+      {
+        t: 'p',
+        text: 'A buffer helps with either design. Holding back a unit or two on fast sellers covers the minutes between a sale and the next run. The guide to [oversells across Shopify, Amazon and your 3PL](/notes/3pl-inventory-sync-oversells) covers buffers and sync lag in depth.',
+      },
+      {
+        t: 'callout',
+        kind: 'warning',
+        text: 'One-of-a-kind items with a quantity of 1 cannot use a buffer, since holding back the only unit means never selling it. For those, the protection is a fast sync plus a check that the listing on the other channel actually ended after the sale.',
+      },
+      { t: 'h2', text: 'How do you decide who owns each field?' },
+      {
+        t: 'p',
+        text: "Start from where the fact is created. The system where something first happens should own it. A sale happens at the register or the checkout. A receipt happens at the dock. A payment is recorded by whoever books it. Every other system reads a copy.",
+      },
+      {
+        t: 'table',
+        head: ['Field', 'Usually owned by', 'Read by', 'Direction'],
+        rows: [
+          ['Product title and description', 'Storefront or product system', 'Marketplaces, POS', 'One-way out'],
+          ['Cost and supplier', 'ERP', 'Storefront reports', 'One-way out'],
+          ['Stock on hand', 'Inventory system, ERP or OMS', 'Storefront, POS, marketplaces', 'One-way out, with sales coming in as changes'],
+          ['Orders', 'The channel where the order was placed', 'OMS, ERP, 3PL', 'One-way in'],
+          ['Shipment and tracking', 'Warehouse or 3PL', 'OMS, storefront', 'One-way back'],
+          ['Invoice paid status', 'Accounting', 'Field app, CRM', 'One-way back'],
+          ['Customer contact details', 'Often either side', 'CRM, storefront, help desk', 'Two-way, with a chosen conflict rule'],
+        ],
+      },
+      {
+        t: 'p',
+        text: "Only one row is truly two-way. Data still moves in both directions across the stack, but each field travels in one direction. For most retail operations that is the healthiest shape.",
+      },
+      { t: 'h2', text: 'What is a write-back, and when do you need one?' },
+      {
+        t: 'p',
+        text: "A write-back is a one-way flow that runs against the main direction. Here is a common case. A field-service or invoicing app sends invoices to accounting, and the bookkeeper records the customer's payment in accounting. If nothing sends that payment back, the field app keeps the invoice open. A technician may then chase a customer who has already paid.",
+      },
+      {
+        t: 'p',
+        text: "When you compare connectors, ask which fields come back as well as which fields go out. Some integrations only push invoices and payments forward. Others can also bring supported changes back. That difference decides whether the team in the field sees what the books see.",
+      },
+      { t: 'h2', text: 'How do you check that the sync still does what you decided?' },
+      {
+        t: 'p',
+        text: "A sync log tells you what the tool sent. It does not tell you whether both systems now hold the same value. To know that, compare the systems directly. The routine is the same for one-way and two-way flows.",
+      },
+      {
+        t: 'ol',
+        items: [
+          'Export each owned field from the owner and from every system that reads it. Key each row on a stable id such as SKU or order number.',
+          'Join the exports on that id. A row on one side only is a record that never arrived. The guide to [records your integration dropped](/notes/reconcile-your-integration-dropped-records) shows that join step by step.',
+          'For rows on both sides, compare the field. A difference means the reader is stale, someone edited the field in a system that does not own it, or a conflict rule kept the wrong value.',
+          'Correct from the owner, never from the reader. If the owner is wrong too, as with a miscounted shelf, fix it there first with a [cycle count](/notes/inventory-reconciliation-cycle-counts).',
+        ],
+      },
+      {
+        t: 'p',
+        text: "Use the same routine after a connector disconnects mid-sync. Pause edits if you can, take a snapshot of both sides, and compare them before you switch the sync back on. Restarting a two-way sync on top of unknown differences lets the conflict rule settle them for you, and you never see which way it went. If you are comparing by hand, the guide to [matching two systems by hand](/notes/how-to-reconcile-two-systems-by-hand) walks through it in a spreadsheet.",
+      },
+      { t: 'h2', text: 'When is two-way sync the right choice?' },
+      {
+        t: 'p',
+        text: "Two-way sync fits fields that people really do edit in both systems, where a wrong value for a few minutes costs little. Contact details, tags and internal notes fit that description. Stock, prices and payment status usually do not. A wrong value there sells something you do not have or chases money that has already arrived.",
+      },
+      {
+        t: 'p',
+        text: "The good news is that the decision is small and you make it once. Give every field an owner and one direction, then check the copies against the owner on a schedule. A setup like that stays easy to trust as you add channels. Each new system is one more reader of numbers that already have a home.",
+      },
+    ],
+    faq: [
+      {
+        q: 'Is two-way sync better than one-way sync?',
+        a: 'Neither is better in general. One-way sync is simpler and easier to check, so it suits any field with one natural owner, such as stock, cost or order status. Two-way sync suits fields that people edit in both systems, like contact details, as long as you choose the conflict rule yourself.',
+      },
+      {
+        q: 'Should the POS or the storefront be the source of truth for inventory?',
+        a: 'Pick the system that sees every stock change, or a separate inventory system that both channels feed. With one store and one website, either can work if the other channel sends its sales in as changes and receives the result in one direction. If you run a warehouse system or an ERP, it is usually the better owner, because receipts and transfers are recorded there.',
+      },
+      {
+        q: 'Why does my inventory drift when the sync says it succeeded?',
+        a: 'Success means the tool sent what it was set up to send. Drift comes from what it was set up to send: whole counts copied over sales made on the other side, edits made in a system that does not own the field, or conflicts settled by a default rule. Comparing both systems SKU by SKU shows which of these it is.',
+      },
+      {
+        q: 'What does last write wins mean?',
+        a: 'It is a conflict rule where the most recent edit stays and the older one is discarded. It is easy to understand, but it depends on both systems keeping comparable timestamps. For stock and money, a fixed owner per field is safer.',
+      },
+      {
+        q: 'How often should I check that synced systems line up?',
+        a: 'Check the fields that cost money most often: stock on fast sellers and order status daily, prices whenever they change, and everything after an outage or a reconnection. A check that runs the morning after a break finds it while the cause is still fresh and easy to fix.',
+      },
+    ],
+  },
+  {
     slug: 'spreadsheet-to-system-migration-checklist',
     title: 'Moving off spreadsheets: a migration checklist that proves nothing got lost',
     description:

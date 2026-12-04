@@ -20,6 +20,13 @@ export const pillarColor: Record<string, string> = {
 
 export const writingEntries: readonly WritingEntry[] = [
   {
+    slug: 'one-way-vs-two-way-sync-explained',
+    date: 'DEC 4, 2026',
+    category: 'Concepts',
+    title: 'One-way or two-way sync? First decide which system wins.',
+    meta: '8 min read',
+  },
+  {
     slug: 'spreadsheet-to-system-migration-checklist',
     date: 'JUN 15, 2026',
     category: 'Methods',
