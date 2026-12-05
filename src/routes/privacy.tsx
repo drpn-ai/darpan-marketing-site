@@ -2,10 +2,12 @@ import { createFileRoute } from '@tanstack/react-router'
 import { VlPage } from '@/components/VlChrome'
 import { pageHead } from '@/data/site'
 
-// The privacy policy (Aditi 2026-12-05: "we want to be GDPR compliant"). Every
-// promise here is kept by something real: prospect deletion by
-// darpan-crm/migrate/prospect_retention.py, the UK / France email notice by
-// tools/prospect-emails/prospect_checks.PRIVACY_NOTICE. Change them together.
+// The privacy policy (Aditi 2026-12-05). Europe is not written to for now
+// ("lets ignore Europe for now"), so this page carries no GDPR-only parts; the
+// UK / France email notice (prospect_checks.PRIVACY_NOTICE) is parked with it.
+// Every promise here is kept by something real: the 12-month prospect deletion
+// by darpan-crm/migrate/prospect_retention.py, self-hosted fonts in __root.tsx,
+// the yearly review of the other lists. Change them together.
 // Customer data inside the Darpan product is covered by each customer's
 // agreement, not by this page.
 export const Route = createFileRoute('/privacy')({
@@ -21,7 +23,7 @@ export const Route = createFileRoute('/privacy')({
 const UPDATED = '5 December 2026'
 const MAIL = 'hello@drpn.ai'
 
-type Row = { who: string; what: string; source: string; why: string; basis: string; kept: string }
+type Row = { who: string; what: string; source: string; why: string; kept: string }
 
 const rows: readonly Row[] = [
   {
@@ -29,7 +31,6 @@ const rows: readonly Row[] = [
     what: 'IP address, browser and the pages asked for, in the host’s request logs.',
     source: 'Your browser.',
     why: 'To serve the site and keep it safe from abuse.',
-    basis: 'Legitimate interest: running a secure website.',
     kept: 'As long as our host, Netlify, keeps its request logs; we don’t copy them.',
   },
   {
@@ -37,8 +38,7 @@ const rows: readonly Row[] = [
     what: 'Name, work email, company, the systems you mention and what you write.',
     source: 'You.',
     why: 'To answer you and keep track of the conversation.',
-    basis: 'Legitimate interest: answering people who contact us; contract, if you become a customer.',
-    kept: '24 months after our last exchange, unless you become a customer.',
+    kept: 'Until it’s no longer useful. We review it every year, and delete it sooner when you ask.',
   },
   {
     who: 'People at retailers we write to',
@@ -46,31 +46,27 @@ const rows: readonly Row[] = [
     source:
       'A business contact database (Apollo.io), a list of retail contacts shared with us by HotWax Systems (a commerce software partner), and public pages such as company sites, press and LinkedIn. Each email names the source of that person’s address.',
     why: 'To write to people who run retail operations about the problems Darpan works on.',
-    basis: 'Legitimate interest: reaching people whose work is what Darpan is about. You can object at any time.',
-    kept: '12 months after our last email to you, or deleted as soon as you reply “no”.',
+    kept: '12 months after our last email to you. Reply “no” and we stop at once, keeping only what we need to never write to you again.',
   },
   {
     who: 'Investors we write to',
     what: 'Name, firm, work email, public facts about your investing, and our letters and replies.',
     source: 'Public pages (firm sites, interviews, posts) and introductions.',
     why: 'To tell investors about Darpan and raise money for it.',
-    basis: 'Legitimate interest: raising funding for Darpan. You can object at any time.',
-    kept: '24 months after our last exchange, or deleted when you ask.',
+    kept: 'Until it’s no longer useful. We review it every year, and delete it sooner when you ask.',
   },
   {
     who: 'People on LinkedIn',
     what: 'Name, headline and profile link of people we follow or connect with; short paraphrased notes on public posts and comments.',
     source: 'Public LinkedIn posts and profiles.',
     why: 'To learn how retail operations people talk about their work, and to build Aditi’s professional network.',
-    basis: 'Legitimate interest: understanding our field and keeping professional contacts.',
-    kept: '24 months after the note, or deleted when you ask.',
+    kept: 'Until it’s no longer useful. We review it every year, and delete it sooner when you ask.',
   },
 ]
 
 const processors: readonly { name: string; does: string; where: string }[] = [
   { name: 'Netlify', does: 'Hosts drpn.ai and receives the contact form.', where: 'United States' },
   { name: 'Google Workspace', does: 'Sends and stores our email.', where: 'United States and elsewhere' },
-  { name: 'Google Fonts', does: 'Serves the site’s fonts, so your browser asks Google for them.', where: 'United States' },
   {
     name: 'Anthropic (Claude)',
     does: 'An AI assistant that helps us research public facts and draft emails. Aditi approves every email before it goes.',
@@ -117,9 +113,6 @@ function PrivacyPage() {
                   <strong>Why:</strong> {r.why}
                 </li>
                 <li>
-                  <strong>Legal basis:</strong> {r.basis}
-                </li>
-                <li>
                   <strong>How long:</strong> {r.kept}
                 </li>
               </ul>
@@ -132,7 +125,8 @@ function PrivacyPage() {
 
           <h2 className="writing-h2">Cookies</h2>
           <p>
-            drpn.ai sets no cookies of its own and runs no analytics or advertising trackers.
+            drpn.ai sets no cookies, runs no analytics or advertising trackers, and serves its fonts itself, so your visit
+            reaches no one but our host.
           </p>
 
           <h2 className="writing-h2">Who else handles it</h2>
@@ -145,29 +139,23 @@ function PrivacyPage() {
             ))}
           </ul>
           <p>
-            Our contact lists live in a CRM we run on our own computers, in India. When data about people in the UK or the
-            European Union goes to these services outside it, their standard contractual clauses (and the UK addendum)
-            protect it.
+            Our contact lists live in a CRM we run on our own computers; nobody else hosts them. The services above keep
+            their copies in the United States.
           </p>
 
           <h2 className="writing-h2">Your rights</h2>
-          <p>Wherever you are, you can ask us to:</p>
+          <p>You can ask us to:</p>
           <ul className="writing-ul">
             <li>tell you what we hold about you, and send you a copy</li>
             <li>correct it</li>
             <li>delete it</li>
-            <li>stop writing to you or stop using it (object), or limit how we use it</li>
+            <li>stop writing to you, or stop using it</li>
           </ul>
           <p>
             Reply “no” to any email, or write to <a href={`mailto:${MAIL}?subject=Privacy`}>{MAIL}</a>. We answer within
             one month. When we delete you, we keep only a one-way scrambled form of your email address, so we never add
             you to a list again.
           </p>
-          <p>
-            If you’re in the UK or the European Union, you can also complain to your data protection authority: the ICO in
-            the UK, the CNIL in France, or the authority where you live.
-          </p>
-
           <h2 className="writing-h2">Changes</h2>
           <p>When this page changes, the date at the top changes with it.</p>
         </div>

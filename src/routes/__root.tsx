@@ -1,4 +1,10 @@
 import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
+// Fonts are served from drpn.ai itself, never Google Fonts: a visitor's IP goes to no third party (privacy page).
+import '@fontsource/atkinson-hyperlegible/400.css'
+import '@fontsource/atkinson-hyperlegible/700.css'
+import '@fontsource/ibm-plex-sans/400.css'
+import '@fontsource/ibm-plex-mono/400.css'
+import '@fontsource/patrick-hand/400.css'
 import '../styles.css'
 import '../styles.operational.css'
 
@@ -45,14 +51,7 @@ export const Route = createRootRoute({
           'Daily order reconciliation for ops teams. Every day, Darpan lists orders, returns and refunds that missed Shopify, your OMS or NetSuite, and who fixes each.',
       },
     ],
-    links: [
-      { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-      {
-        rel: 'preconnect',
-        href: 'https://fonts.gstatic.com',
-        crossOrigin: 'anonymous',
-      },
-    ],
+    links: [],
   }),
   shellComponent: RootDocument,
 })
