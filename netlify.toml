@@ -2,6 +2,9 @@
   command = "vite build"
   publish = "dist/client"
   # Skip the build (and its credits) when a push changes only docs/ (daily briefs, strategy notes).
+  # Catch: $CACHED_COMMIT_REF is the last commit Netlify tried to build, even if that build failed. After a
+  # failed build (e.g. credits exhausted, 2026-12-05) a docs-only push is skipped and the site stays stale:
+  # push any change outside docs/ (or Trigger deploy in Netlify) to build again.
   ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)docs'"
 
 # The build prerenders every page to static HTML (see vite.config.ts). TanStack
