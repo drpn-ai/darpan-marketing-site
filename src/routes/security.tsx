@@ -119,7 +119,7 @@ function SecurityPage() {
             <HeroFacts
               label="Security at a glance"
               items={[
-                { k: 'Read-only', p: 'never changes your records' },
+                { k: 'Read-only', p: 'never changes a record' },
                 { k: 'Encrypted', p: 'in transit and at rest' },
                 { k: 'Two-step', p: 'sign-in for everyone' },
               ]}
