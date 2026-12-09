@@ -49,7 +49,7 @@ function WorksWithPage() {
               items={[
                 { k: 'Read-only', p: 'never changes a record' },
                 { k: 'Next morning', p: 'your first list of breaks' },
-                { k: '7 kinds', p: 'of system, storefront to SFTP' },
+                { k: '7 kinds', p: 'from storefront to SFTP' },
               ]}
             />
           </div>
