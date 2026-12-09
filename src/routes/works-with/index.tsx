@@ -1,7 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { PageClose } from '@/components/PageClose'
 import { VlPage } from '@/components/VlChrome'
-import { AI_CLIENTS, SYSTEM_GROUPS } from '@/data/works-with'
+import { SYSTEM_GROUPS } from '@/data/works-with'
+import { AiSetup } from '@/components/AiSetup'
 import { WALKTHROUGH_HREF, pageHead } from '@/data/site'
 import { HeroFacts } from '@/components/HeroFacts'
 import { ConnectPicture } from '@/components/HeroPictures'
@@ -85,34 +86,7 @@ function WorksWithPage() {
           </p>
 
           <div className="vl-ai" data-reveal>
-            <div>
-              <h2 className="vl-ww-h is-first">And with your AI</h2>
-              <p className="vl-ai-lede">
-                Sign in once with the Darpan CLI, and the assistant your team
-                uses every day can open findings, look up an order and start a
-                run, as you and within your permissions.
-              </p>
-              <ul className="vl-chips">
-                {AI_CLIENTS.map((client) => (
-                  <li key={client}>{client}</li>
-                ))}
-              </ul>
-            </div>
-            <div
-              className="vl-term"
-              role="img"
-              aria-label="A terminal: darpan login, then adding Darpan to Claude, then asking which refunds from yesterday never reached NetSuite."
-            >
-              <span className="vl-term-dots" aria-hidden />
-              <code>
-                <span className="is-dim">$</span>
-                {' darpan login\n'}
-                <span className="is-dim">$</span>
-                {' claude mcp add darpan -- darpan mcp\n\n'}
-                <span className="is-ask">&gt;</span>
-                {' Which refunds from yesterday\n  never reached NetSuite?'}
-              </code>
-            </div>
+            <AiSetup />
           </div>
         </div>
       </section>

@@ -215,3 +215,24 @@ export const AI_CLIENTS = [
   'Cursor',
   'Any MCP assistant',
 ] as const
+
+// How each assistant adds Darpan's MCP server (`darpan mcp`, stdio) after
+// `darpan login`. Claude's line is the darpan-cli README's; ChatGPT's is the
+// Codex CLI (ChatGPT itself runs no local server); Cursor's is its editor
+// CLI's --add-mcp; any other assistant takes the server in its MCP config.
+export const AI_SETUP: Record<
+  (typeof AI_CLIENTS)[number],
+  { line: string; prompt: '$' | '' }
+> = {
+  Claude: { prompt: '$', line: 'claude mcp add darpan -- darpan mcp' },
+  ChatGPT: { prompt: '$', line: 'codex mcp add darpan -- darpan mcp' },
+  Gemini: { prompt: '$', line: 'gemini mcp add darpan darpan mcp' },
+  Cursor: {
+    prompt: '$',
+    line: `cursor --add-mcp '{"name":"darpan","command":"darpan","args":["mcp"]}'`,
+  },
+  'Any MCP assistant': {
+    prompt: '',
+    line: '"darpan": {"command": "darpan", "args": ["mcp"]}',
+  },
+}

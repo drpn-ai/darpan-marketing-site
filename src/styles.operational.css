@@ -1614,6 +1614,33 @@
   font-size: 14px;
   color: var(--ink);
 }
+/* Chips that pick something (the assistant beside the terminal). */
+.vl-chips.is-pick li {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.vl-chips.is-pick button {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper-2);
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    border-color 0.15s var(--ease),
+    background-color 0.15s var(--ease);
+}
+.vl-chips.is-pick button:hover {
+  border-color: rgba(28, 27, 24, 0.28);
+}
+.vl-chips.is-pick button[aria-pressed='true'] {
+  border-color: var(--agree);
+  background: var(--agree-soft);
+  color: var(--agree);
+}
 .vl-ww-foot {
   margin: 22px 0 0;
   color: var(--ink-2);
@@ -1650,6 +1677,39 @@
 .vl-term code {
   white-space: pre;
   font-family: inherit;
+}
+.vl-term-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+/* A long command (Cursor's) wraps rather than scrolling its Copy away. */
+.vl-term-cmd {
+  min-width: 0;
+  padding-left: 2ch;
+  text-indent: -2ch;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.vl-term-line.is-q {
+  margin-top: 1.7em;
+}
+.vl-term-copy {
+  flex: none;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper-2);
+  font-family: var(--sans);
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--ink-3);
+  cursor: pointer;
+  transition: color 0.15s var(--ease);
+}
+.vl-term-copy:hover {
+  color: var(--ink);
 }
 .vl-term .is-dim {
   color: #8a867a;
