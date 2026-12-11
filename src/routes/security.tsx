@@ -83,7 +83,7 @@ const bands: readonly Band[] = [
       },
     ],
     visual: SignInVisual,
-    foot: 'Working toward SOC 2 Type I. Ask us for a security review.',
+    foot: 'Ask us for a security review.',
   },
 ]
 

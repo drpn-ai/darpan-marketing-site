@@ -52,7 +52,7 @@ export const PAGES = [
     title: 'Security',
     mustContain: [
       'What Darpan reads, and where it stays',
-      'Working toward SOC 2 Type I.',
+      'Ask us for a security review.',
       'It never changes your records.',
       'archives the files it has read',
       'Credentials stay sealed.',
