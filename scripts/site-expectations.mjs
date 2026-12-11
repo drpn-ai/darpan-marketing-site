@@ -59,6 +59,7 @@ export const PAGES = [
       'Each company stays in its own lane.',
       'Encrypted in transit and at rest.',
       'Amazon Web Services in the United States (Ohio)',
+      'Anthropic runs Claude, the model behind Darpan’s agent',
       'Orders, payments, fulfilments, refunds, returns and exchanges.',
     ],
   },

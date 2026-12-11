@@ -79,7 +79,7 @@ const bands: readonly Band[] = [
       },
       {
         h: 'Where it runs.',
-        p: 'Darpan runs on Amazon Web Services in the United States (Ohio). People at Darpan reach its servers through single sign-on, never a shared password.',
+        p: 'Darpan runs on Amazon Web Services in the United States (Ohio). People at Darpan reach its servers through single sign-on, never a shared password. Two other companies process your data for Darpan. Anthropic runs Claude, the model behind Darpan’s agent, and sees each question and the records the agent reads to answer it. Google Workspace sends Darpan’s email.',
       },
     ],
     visual: SignInVisual,
