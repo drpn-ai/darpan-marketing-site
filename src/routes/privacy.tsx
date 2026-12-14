@@ -7,7 +7,8 @@ import { pageHead } from '@/data/site'
 // UK / France email notice (prospect_checks.PRIVACY_NOTICE) is parked with it.
 // Every promise here is kept by something real: the 12-month prospect deletion
 // by darpan-crm/migrate/prospect_retention.py, self-hosted fonts in __root.tsx,
-// the yearly review of the other lists. Change them together.
+// the yearly review of the other lists, the analytics notice and token stripping
+// in src/lib/analytics.ts. Change them together.
 // Customer data inside the Darpan product is covered by each customer's
 // agreement, not by this page.
 export const Route = createFileRoute('/privacy')({
@@ -20,7 +21,7 @@ export const Route = createFileRoute('/privacy')({
     ),
 })
 
-const UPDATED = '5 December 2026'
+const UPDATED = '14 December 2026'
 const MAIL = 'hello@drpn.ai'
 
 type Row = { who: string; what: string; source: string; why: string; kept: string }
@@ -66,6 +67,7 @@ const rows: readonly Row[] = [
 
 const processors: readonly { name: string; does: string; where: string }[] = [
   { name: 'Netlify', does: 'Hosts drpn.ai and receives the contact form.', where: 'United States' },
+  { name: 'PostHog', does: 'Counts visits to drpn.ai (see Analytics and cookies).', where: 'United States' },
   { name: 'Google Workspace', does: 'Sends and stores our email.', where: 'United States and elsewhere' },
   {
     name: 'Anthropic (Claude)',
@@ -123,10 +125,21 @@ function PrivacyPage() {
             means alone.
           </p>
 
-          <h2 className="writing-h2">Cookies</h2>
+          <h2 className="writing-h2" id="analytics">
+            Analytics and cookies
+          </h2>
           <p>
-            drpn.ai sets no cookies, runs no analytics or advertising trackers, and serves its fonts itself, so your visit
-            reaches no one but our host.
+            We count visits to drpn.ai with PostHog: the pages you open, what you click, where you came from, and your
+            browser, device and rough location (from your IP address). PostHog sets a cookie so that repeat visits count
+            as one visitor. We run no advertising trackers, and serve our fonts ourselves.
+          </p>
+          <p>
+            In the EU, EEA, UK or Switzerland (we tell from your device’s time zone), nothing is counted and no cookie is
+            set until you choose Accept. If you choose Decline, your browser remembers it and we don’t ask again.
+          </p>
+          <p>
+            Links in our emails, letters and LinkedIn messages carry a short code (?t=…) that ties a visit to the person we
+            wrote to. The code leaves the address bar as the page opens, and is never kept as part of a page address.
           </p>
 
           <h2 className="writing-h2">Who else handles it</h2>

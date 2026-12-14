@@ -7,6 +7,7 @@ import '@fontsource/ibm-plex-mono/400.css'
 import '@fontsource/patrick-hand/400.css'
 import '../styles.css'
 import '../styles.operational.css'
+import { AnalyticsNotice } from '@/components/AnalyticsNotice'
 
 export const Route = createRootRoute({
   head: () => ({
@@ -67,6 +68,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         {children}
+        <AnalyticsNotice />
         <Scripts />
       </body>
     </html>

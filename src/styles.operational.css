@@ -3105,3 +3105,68 @@
   -webkit-mask-image: radial-gradient(ellipse 56% 58% at 55% 50%, #000 48%, transparent 100%);
   mask-image: radial-gradient(ellipse 56% 58% at 55% 50%, #000 48%, transparent 100%);
 }
+
+/* ============================================================
+   Cookie choice: EU, EEA, UK and Swiss visitors only, before any
+   analytics (src/components/AnalyticsNotice.tsx). Mounted outside
+   .vl so it also shows on /notebook, so it carries its own values.
+   Both buttons look the same: declining is as easy as accepting.
+   ============================================================ */
+.vl-consent {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 40;
+  max-width: 320px;
+  padding: 14px 16px;
+  background: #fbfaf7;
+  color: #1c1b18;
+  border: 1px solid rgba(28, 27, 24, 0.12);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px -12px rgba(28, 27, 24, 0.25);
+  font-family: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.vl-consent p {
+  margin: 0 0 12px;
+}
+.vl-consent a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(28, 27, 24, 0.3);
+  text-underline-offset: 3px;
+}
+.vl-consent-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.vl-consent button {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  cursor: pointer;
+  background: #ffffff;
+  color: #1c1b18;
+  border: 1px solid rgba(28, 27, 24, 0.16);
+  border-radius: 7px;
+  padding: 6px 14px;
+  transition: border-color 0.15s ease;
+}
+.vl-consent button:hover {
+  border-color: rgba(28, 27, 24, 0.36);
+}
+.vl-consent button:focus-visible {
+  outline: 2px solid #1c1b18;
+  outline-offset: 2px;
+}
+@media (max-width: 480px) {
+  .vl-consent {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    max-width: none;
+  }
+}

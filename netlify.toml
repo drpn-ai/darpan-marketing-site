@@ -11,6 +11,9 @@
 # and the fetch always agree, regardless of the build host's IPv6 loopback state.
 [build.environment]
   NODE_OPTIONS = "--dns-result-order=ipv4first"
+  # PostHog project token (public: it ships in the browser bundle, as in darpan-ui/.env.production). The plan allows
+  # one project, so the site shares the app's; every site event carries site=drpn.ai (src/lib/analytics.ts).
+  VITE_POSTHOG_KEY = "phc_paaLTDGwNkaYDL2VjUqJCksNviRpjNyvG4guonquaZZ7"
 
 [dev]
   command = "npm run dev"
