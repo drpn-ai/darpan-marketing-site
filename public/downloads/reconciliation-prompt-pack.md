@@ -1,4 +1,4 @@
-# Reconciliation Prompt Pack
+# A copy-paste prompt pack for matching two files
 
 The directions an AI assistant actually needs to help you reconcile two files —
 copy-paste, in order, tool-agnostic. Works with any capable assistant that can

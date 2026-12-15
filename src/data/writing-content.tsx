@@ -357,7 +357,7 @@ const articles: Article[] = [
   },
   {
     slug: 'inventory-reconciliation-cycle-counts',
-    title: 'Inventory reconciliation with cycle counts: keeping the shelf, the storefront, and the books in agreement',
+    title: 'Inventory cycle counts: keeping the shelf, the storefront, and the books lined up',
     description:
       'Your systems can all show the same inventory number and still be wrong, because a single source of truth only makes every system agree — it does nothing to make that number match the physical shelf. Stock drifts away from every record through shrink, damaged units, receiving errors, mis-picks, and returns restocked wrong, and the only thing that corrects it is counting. This guide separates the two reconciliations most operators collapse into one: system-to-shelf (is the number actually true?) and system-to-system (do Shopify, your ERP, and your 3PL agree?). It explains cycle counting — counting a rotating subset of SKUs on a schedule instead of shutting down for a full physical count — how to rank SKUs by value with ABC analysis so your best sellers get counted most often, how to record a count blind and post the variance with a reason code, the inventory record accuracy formula and how to set a target you can trend, and how to push each correction from your source of truth back out to the sales channels so the fix does not immediately drift away again.',
     keywords: [
@@ -787,7 +787,7 @@ const articles: Article[] = [
   },
   {
     slug: 'marketplace-payout-reconciliation',
-    title: 'Marketplace payout reconciliation: the clearing account that makes every platform tie out',
+    title: 'Marketplace payouts: the clearing account that makes every platform tie out',
     description:
       'Marketplace and gateway deposits never match the sales in your books, and they were never meant to — the platform bundles many orders into one payout, nets out fees, refunds, chargebacks, and reserves, then pays days later. Trying to match a deposit to your sales is the wrong fight. Give each marketplace its own clearing account, post the settlement report into it, and reconcile the account balance instead of the deposit: the balance should equal money the platform still owes you (in-transit payouts plus reserves), and anything left over is your exception list. This guide covers the journal entries, a step-by-step reconciliation, a worked settlement example, the exceptions to chase, and where the method tops out.',
     keywords: [
@@ -954,7 +954,7 @@ const articles: Article[] = [
   },
   {
     slug: 'amazon-settlement-reconciliation',
-    title: 'Amazon settlement reconciliation: matching disbursements to your ERP when the reserve hides the rest',
+    title: 'Amazon settlements: matching disbursements to your ERP when the reserve hides the rest',
     description:
       'Your Amazon disbursement never matches your sales because it is a two-week batch paid net of referral fees, FBA fees, refunds, and ad spend, minus a reserve Amazon holds back — so matching the deposit to a sales total is a fight you cannot win. The settlement report is the source of truth: it lists every financial event in the period and foots to the disbursement by construction. Reconcile it with one Amazon clearing account — book gross sales through it, post every deduction from the report, let the disbursement clear most of the balance — and the leftover is the reserve. Then prove the reserve with a roll-forward: beginning reserve plus what was held this period minus what released equals the reserve at the top of the next settlement. This guide covers the report structure, the journal entries, the reserve roll-forward, a worked settlement example, the Amazon-specific exceptions, and where the method tops out.',
     keywords: [
@@ -1100,7 +1100,7 @@ const articles: Article[] = [
   },
   {
     slug: 'multi-currency-reconciliation',
-    title: 'Multi-currency reconciliation: how to tell an FX difference from a real one',
+    title: 'Multi-currency mismatches: how to tell an FX difference from a real one',
     description:
       'A multi-currency "mismatch" is usually three legitimate things stacked together: the exchange rate moved between invoice and payment, intermediary banks took a cut in transit, and the settlement date landed in a different period than the charge. Reconcile in your base currency and you can never tell which is which. The fix is to match in the original transaction currency first, where the amounts should tie to the cent, then let the converted difference fall out as a foreign-exchange gain or loss instead of hunting for a missing transaction. Here is the method, step by step.',
     keywords: [
@@ -1248,7 +1248,7 @@ const articles: Article[] = [
   },
   {
     slug: 'csv-gotchas-encoding-delimiters',
-    title: 'CSV gotchas that silently break a reconciliation: encoding, delimiters, and mangled IDs',
+    title: 'CSV gotchas that silently break a comparison: encoding, delimiters, and mangled IDs',
     description:
       'The dangerous CSV problems are the silent ones: Excel drops leading zeros, turns long order IDs into scientific notation, garbles encoding, splits on the wrong delimiter, or reinterprets dates by locale. None of it errors — the match just stops matching. Here are the traps, why each is invisible, and a two-minute check that catches them before they cost you an evening.',
     keywords: [
@@ -1579,7 +1579,7 @@ const articles: Article[] = [
   },
   {
     slug: 'how-to-reconcile-two-systems-by-hand',
-    title: 'How to reconcile two systems by hand: a repeatable method',
+    title: 'How to compare two systems by hand: a repeatable method',
     description:
       'A step-by-step manual reconciliation method that works for any two data sources — choose and validate a key (including composite keys), normalize, match, classify differences, and keep the evidence.',
     keywords: [
@@ -1697,7 +1697,7 @@ const articles: Article[] = [
   },
   {
     slug: 'reconcile-two-files-in-excel-with-xlookup',
-    title: 'Reconcile two files in Excel with XLOOKUP (the right way)',
+    title: 'Compare two files in Excel with XLOOKUP (the right way)',
     description:
       'A practical guide to matching two exports in Excel using XLOOKUP and INDEX/MATCH — finding missing rows (and where COUNTIF quietly miscounts), testing for duplicate keys, catching value mismatches, and the formatting traps that cause false differences.',
     keywords: [
@@ -1813,7 +1813,7 @@ const articles: Article[] = [
   },
   {
     slug: 'reconciliation-prompt-pack',
-    title: 'A copy-paste reconciliation prompt pack (the directions AI actually needs)',
+    title: 'A copy-paste prompt pack for matching two files (the directions AI actually needs)',
     description:
       'AI can help you reconcile two files, but only if you hand it very clear directions — which is exactly what most people never do. This is the pack: a sequenced set of copy-paste prompts that walk any capable AI assistant through a reconciliation from file census, to join key, to a deterministic merge, to a classified difference list, to verification. One rule runs through all of them — the model may parse, propose, and explain, but it must never decide whether two numbers are equal; code does the matching and the math. Includes standing-instructions you paste once, a fill-in-your-specifics template, and a downloadable file you can reuse every close.',
     keywords: [
@@ -2039,7 +2039,7 @@ const articles: Article[] = [
   },
   {
     slug: 'reconcile-shopify-orders-against-your-erp',
-    title: 'Reconciling Shopify orders against your ERP: the fields that drift',
+    title: 'Matching Shopify orders to your ERP: the fields that drift',
     description:
       'A field-by-field guide to matching Shopify orders with an ERP or accounting system — which identifiers to join on, where totals diverge, and how refunds and payouts complicate it.',
     keywords: [
@@ -2147,7 +2147,7 @@ const articles: Article[] = [
   },
   {
     slug: 'netsuite-reconciliation-inventory-and-gl',
-    title: 'NetSuite reconciliation: where inventory and the general ledger disagree',
+    title: 'NetSuite inventory and the general ledger: where they stop lining up',
     description:
       'How to reconcile NetSuite against external systems and against itself — matching item records and locations, tracking down why the inventory subledger and the GL drift apart, tying the AR and AP agings to their control accounts with a roll-forward, and checking carrier bills against the rate card.',
     keywords: [
@@ -2295,7 +2295,7 @@ const articles: Article[] = [
   },
   {
     slug: 'reconcile-your-oms-against-the-source-of-truth',
-    title: 'OMS reconciliation: matching order management against the source of truth',
+    title: 'Matching your OMS against the storefront, the ERP, and the warehouse',
     description:
       'How to reconcile an order management system against the storefront, the ERP, and the warehouse — keeping fulfillment, inventory, and financial truth aligned across an omnichannel operation.',
     keywords: [
