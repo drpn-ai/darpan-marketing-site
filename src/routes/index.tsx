@@ -53,7 +53,7 @@ const JSON_LD = JSON.stringify({
       description: DESCRIPTION,
       isPartOf: { '@id': 'https://drpn.ai/#website' },
       about: { '@id': 'https://drpn.ai/#app' },
-      primaryImageOfPage: 'https://drpn.ai/darpan-hero-light.png',
+      primaryImageOfPage: 'https://drpn.ai/og-card.png',
     },
     {
       '@type': 'SoftwareApplication',
