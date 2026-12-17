@@ -31,6 +31,256 @@ export type Article = {
 
 const articles: Article[] = [
   {
+    "slug": "build-a-daily-check-with-your-own-ai",
+    "title": "Build your first daily check with the AI you already use",
+    "description": "Ops teams don't need a project to find out whether a daily check is worth running. Write the check as one sentence, export two days of records, and have your own AI assistant write a small script that tests the sentence every morning. Run it for two weeks, then keep it, change it, or drop it. Here is the method, the prompts, how to prove the script catches a break, and where a first version stops.",
+    "keywords": [
+      "build a daily data check with ai",
+      "ai assistant for operations teams",
+      "ai script to compare two systems",
+      "daily order check shopify erp",
+      "ops team ai mvp",
+      "automate order matching with ai",
+      "prototype a data check with ai"
+    ],
+    "lead": "Every ops team has a break that keeps coming back: a refund with no credit memo, an order that never reached the ERP, a store sale still sitting on backorder. Most teams find it at month end, when it is weeks old and its cause is hard to trace. Checking for it every morning sounds like a project. It isn't. With the AI assistant you already use, a first version takes an afternoon, and two weeks of mornings will tell you whether it is worth keeping.",
+    "blocks": [
+      {
+        "t": "h2",
+        "text": "Why every morning, not every month"
+      },
+      {
+        "t": "p",
+        "text": "A break found the next morning is one day old. The person who caused it still remembers what happened, the record hasn't been carried into other systems yet, and the fix can go where the problem started. Found at month end, the same break gets patched by hand, because the close is waiting and the real fix would take longer than the close allows. The next month, it comes back."
+      },
+      {
+        "t": "p",
+        "text": "A daily check is simple: the same comparison, run on yesterday's records, every morning. The method behind it is the one in [comparing two systems by hand](/notes/how-to-reconcile-two-systems-by-hand). Your AI assistant just does the typing."
+      },
+      {
+        "t": "h2",
+        "text": "Step 1: write the check as one sentence"
+      },
+      {
+        "t": "p",
+        "text": "Pick the break that cost your team the most last month. Then write it as one sentence that a stranger could test with two exports. A good sentence names the record, both systems, the condition and how long a record may take to arrive."
+      },
+      {
+        "t": "table",
+        "head": [
+          "Too vague to test",
+          "Testable"
+        ],
+        "rows": [
+          [
+            "Orders sync to the ERP.",
+            "Every order paid in Shopify yesterday is in the ERP by 9 a.m. today."
+          ],
+          [
+            "Refunds are handled.",
+            "Every refund issued in Shopify has a credit memo in the ERP within one day."
+          ],
+          [
+            "Store sales are fine.",
+            "Every store sale from yesterday is closed in the ERP, not left on backorder."
+          ],
+          [
+            "Cancelled exchanges don't ship.",
+            "No exchange cancelled in the storefront has a shipment in the warehouse system."
+          ]
+        ]
+      },
+      {
+        "t": "callout",
+        "kind": "tip",
+        "text": "One direction per sentence. \"Every order in Shopify is in the ERP\" and \"every order in the ERP is in Shopify\" are two different checks that find two different problems. Start with the one that costs you more, and write the other later."
+      },
+      {
+        "t": "h2",
+        "text": "Step 2: export two files with only the columns you need"
+      },
+      {
+        "t": "p",
+        "text": "Each morning, the check needs one export from each system. Three choices decide whether it tells the truth:"
+      },
+      {
+        "t": "ul",
+        "items": [
+          "The window. Export yesterday's records by the date they were created, not the month to date. A daily check that re-reads the whole month gets slower every day and reports the same breaks again and again.",
+          "The waiting allowance. Records take time to travel between systems. If your sync runs every hour, an order placed at 11:50 p.m. may not be in the ERP until after midnight. Give each record the time your sentence allows before calling it missing, or the check will cry wolf every morning.",
+          "The columns. Keep the key (usually the order number), the date, the status, the amount and the quantity. Leave out names, emails, phone numbers and addresses. The check doesn't need them, and they don't belong in an AI chat."
+        ]
+      },
+      {
+        "t": "callout",
+        "kind": "warning",
+        "text": "Use the AI assistant your company has approved for business data, and follow its rules. If there is no approved assistant yet, use a test export with the personal columns removed until there is."
+      },
+      {
+        "t": "p",
+        "text": "Open both exports as text before anything else. Long order numbers that turn into scientific notation, and leading zeros that disappear, break a match without an error. The [CSV gotchas](/notes/csv-gotchas-encoding-delimiters) note has a two-minute check for each."
+      },
+      {
+        "t": "h2",
+        "text": "Step 3: ask for a script, not an answer"
+      },
+      {
+        "t": "p",
+        "text": "The most common mistake is to paste both files into a chat and ask what's missing. The answer will sound confident, it may be wrong, and tomorrow the same question can get a different answer. What you want is a small script that you save and run every morning, and that gives the same result on the same files every time. The assistant writes the code. The code does the matching and the counting."
+      },
+      {
+        "t": "p",
+        "text": "Paste this once, with your own sentence, file names and key:"
+      },
+      {
+        "t": "code",
+        "text": "I want a small Python script that I can run every morning on two CSV exports.\n\nFile A: <shopify_orders.csv>   File B: <erp_orders.csv>\nKey: <order number column in A> matches <order number column in B>\nThe rule to test: <Every order paid in Shopify yesterday is in the ERP by 9 a.m. today.>\n\nWrite the script so that it:\n- reads every ID column as text, never as a number\n- tests the rule in one direction only: every record in A that should be in B\n- lists each record that breaks the rule, with the reason\n  (missing from B, status differs, amount differs)\n- prints how many records it read from each file and how many broke the rule\n- saves the list to a CSV named with today's date\n\nShow me the code before you run it. Never give me a count or a total that\nthe script didn't print."
+      },
+      {
+        "t": "p",
+        "text": "Read the code it shows you. It should be short enough to follow in a few minutes. If you can't tell what a part does, ask the assistant to explain that part in one sentence. The rules for keeping an assistant honest with numbers are the same ones in the [prompt pack for matching two files](/notes/reconciliation-prompt-pack)."
+      },
+      {
+        "t": "h3",
+        "text": "Prove it catches a break before you trust it"
+      },
+      {
+        "t": "p",
+        "text": "A check you have never seen fail hasn't proven anything. Before the first real morning, plant breaks in a copy of the files and make sure the script finds every one of them:"
+      },
+      {
+        "t": "code",
+        "text": "Make a test copy of file B with three changes:\n1. delete one order that is in file A\n2. change the status of a second order\n3. change the amount of a third order by 1.00\nRun the script on file A and the test copy. It must list exactly these three\norders, each with the right reason, and nothing else. Print the counts too."
+      },
+      {
+        "t": "p",
+        "text": "If it misses one, or lists a fourth, fix the script before you go on. Do this again whenever you change the sentence or an export changes shape."
+      },
+      {
+        "t": "h2",
+        "text": "Step 4: run it every morning for two weeks"
+      },
+      {
+        "t": "p",
+        "text": "Same time, same exports, same script. Keep each day's output, and keep a short log beside it. Two weeks is long enough to see the pattern and short enough that nobody gives up halfway."
+      },
+      {
+        "t": "table",
+        "head": [
+          "Column in the log",
+          "Why it matters"
+        ],
+        "rows": [
+          [
+            "Date and records read from each file",
+            "A morning that read nothing is not a clean morning"
+          ],
+          [
+            "Records that broke the rule",
+            "The trend over two weeks, not any single day"
+          ],
+          [
+            "The cause of each one, in 3 to 5 words",
+            "Repeated causes are the ones worth fixing at the source"
+          ],
+          [
+            "The system where it started",
+            "That's where the fix goes"
+          ],
+          [
+            "Who fixed it, and when",
+            "A break without an owner comes back"
+          ]
+        ]
+      },
+      {
+        "t": "p",
+        "text": "The assistant can suggest a cause for each break, and it is often a good first guess. A person on the team confirms it. Over two weeks, a few causes often account for most of the list, and naming them is half the value of the exercise."
+      },
+      {
+        "t": "h2",
+        "text": "Step 5: keep it, change it, or drop it"
+      },
+      {
+        "t": "table",
+        "head": [
+          "What two weeks showed",
+          "What to do next"
+        ],
+        "rows": [
+          [
+            "Nothing broke the rule",
+            "Run it weekly instead, or drop it. A clean result still answered the question."
+          ],
+          [
+            "The same cause, again and again",
+            "Fix that cause where it starts. Keep the check to prove the fix held."
+          ],
+          [
+            "Breaks with many different causes",
+            "Keep it daily. It is earning its place."
+          ],
+          [
+            "Mostly false alarms",
+            "Tighten the sentence or lengthen the waiting allowance, then run another week."
+          ]
+        ]
+      },
+      {
+        "t": "p",
+        "text": "Then pick the next sentence. One check at a time, each written down, tested with a planted break and owned by someone, adds up quickly."
+      },
+      {
+        "t": "h2",
+        "text": "Where the first version stops"
+      },
+      {
+        "t": "p",
+        "text": "The script proves the check is worth running. Running it for years asks for more than a script on one person's laptop:"
+      },
+      {
+        "t": "ul",
+        "items": [
+          "Someone has to pull two exports by hand every morning, and the check only runs on the days they do.",
+          "An export that failed or came back empty can look exactly like a clean morning. A check that couldn't read its data has to say so.",
+          "The history is a folder of CSV files that only one person can find.",
+          "Nobody else sees the list, so the owner of each fix finds out only when someone tells them.",
+          "Business data and system logins sit on a laptop."
+        ]
+      },
+      {
+        "t": "p",
+        "text": "That is the moment to make it run without you: records read straight from each system on a schedule, a history the whole team can see, an owner for every break, and a message when something needs a person. Your engineering team can build it, or you can buy it. Either way, you will know exactly what to ask for, because you have already written the sentence, seen what it finds, and proven it works."
+      },
+      {
+        "t": "p",
+        "text": "Most teams never start because the first step looks like a project. It's one sentence, two exports and an afternoon with the assistant you already have."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Do I need to know how to code to build a daily check with AI?",
+        "a": "No. The assistant writes the code. What you need is a clear one-sentence rule, two clean exports, and the habit of testing the script with planted breaks before you trust it. Reading the script's output and asking the assistant to explain any part you don't follow is enough."
+      },
+      {
+        "q": "Which AI assistant should I use?",
+        "a": "Any assistant that can write and run code, and that your company has approved for business data. The method doesn't depend on a particular product: the safety comes from asking for a saved script, keeping IDs as text, and refusing any number the script didn't print."
+      },
+      {
+        "q": "Is it safe to put order data into an AI assistant?",
+        "a": "Share only what the check needs. An order check usually needs the order number, date, status, amount and quantity, and none of the customer's personal details. Use the assistant your company has approved, follow its data rules, and when in doubt, build and test the script on an export with the personal columns removed."
+      },
+      {
+        "q": "Why not just ask the assistant to compare the files every morning?",
+        "a": "Because a chat answer can change from one day to the next on the same files, and a count stated in prose can't be checked. A saved script gives the same result every time it reads the same data, prints counts you can verify, and can be tested with planted breaks."
+      },
+      {
+        "q": "How long should I run the check before deciding whether to keep it?",
+        "a": "About two weeks of mornings. That is long enough to see which causes repeat, which system they start in and who owns the fix, and short enough to keep going. Then keep it daily, move it to weekly, fix the repeating cause at the source, or drop it."
+      }
+    ]
+  },
+  {
     slug: 'one-way-vs-two-way-sync-explained',
     title: 'One-way or two-way sync? First decide which system wins',
     description:

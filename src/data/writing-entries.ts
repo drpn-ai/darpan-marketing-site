@@ -20,6 +20,13 @@ export const pillarColor: Record<string, string> = {
 
 export const writingEntries: readonly WritingEntry[] = [
   {
+    "slug": "build-a-daily-check-with-your-own-ai",
+    "date": "DEC 17, 2026",
+    "category": "AI",
+    "title": "Build your first daily check with the AI you already use.",
+    "meta": "9 min read"
+  },
+  {
     slug: 'one-way-vs-two-way-sync-explained',
     date: 'DEC 4, 2026',
     category: 'Concepts',
