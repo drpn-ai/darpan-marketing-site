@@ -1,7 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { PageClose } from '@/components/PageClose'
 import { VlPage } from '@/components/VlChrome'
-import { WALKTHROUGH_HREF, pageHead } from '@/data/site'
+import { JsonLd } from '@/components/JsonLd'
+import { WALKTHROUGH_HREF, breadcrumbNode, pageHead, webPageNode } from '@/data/site'
 import { useReveal } from '@/components/useReveal'
 import { BrainNet } from '@/components/agent/BrainNet'
 import { AssistantBubbles } from '@/components/agent/AssistantBubbles'
@@ -16,14 +17,13 @@ import {
 // the rules, causes written once, questions asked only when they can change a
 // cause. Parts are live (the shared order read and lookup cache, the in-app
 // agent, the CLI); the rest is direction. Every claim is in the Facts register.
+const TITLE = 'The agent — Darpan'
+const DESCRIPTION =
+  'Darpan’s agent turns how your team describes the work into checks, explains every break, and learns from your team. Behind it is one brain that reads each system once and asks a question only when the answer matters.'
+
 export const Route = createFileRoute('/agent')({
   component: AgentPage,
-  head: () =>
-    pageHead(
-      '/agent',
-      'The agent — Darpan',
-      'Darpan’s agent turns how your team describes the work into checks, explains every break, and learns from your team. Behind it is one brain that reads each system once and asks a question only when the answer matters.',
-    ),
+  head: () => pageHead('/agent', TITLE, DESCRIPTION),
 })
 
 const layers = [
@@ -208,6 +208,12 @@ function AgentPage() {
       <PageClose
         title="Teach it once, and wake up to answers every day."
         link={{ href: '/tour', label: 'Watch the four-minute tour' }}
+      />
+      <JsonLd
+        graph={[
+          webPageNode('/agent', TITLE, DESCRIPTION, 'WebPage'),
+          breadcrumbNode([['Agent', '/agent']]),
+        ]}
       />
     </VlPage>
   )

@@ -5,7 +5,8 @@ import { getArticle } from '@/data/writing-content'
 import { Byline } from '@/components/Byline'
 import { PageClose } from '@/components/PageClose'
 import { VlPage } from '@/components/VlChrome'
-import { pageHead } from '@/data/site'
+import { JsonLd } from '@/components/JsonLd'
+import { SITE_URL, breadcrumbNode, pageHead, webPageNode } from '@/data/site'
 
 // Only surface entries whose article body actually exists — an entry listed
 // ahead of its content stays hidden until it's written.
@@ -13,14 +14,13 @@ const publishedEntries = writingEntries.filter((entry) =>
   getArticle(entry.slug),
 )
 
+const TITLE = 'Notes — Darpan'
+const DESCRIPTION =
+  'Working notes on where systems drift between each other, and what to do about it.'
+
 export const Route = createFileRoute('/notes/')({
   component: WritingIndexPage,
-  head: () =>
-    pageHead(
-      '/notes',
-      'Notes — Darpan',
-      'Working notes on where systems drift between each other, and what to do about it.',
-    ),
+  head: () => pageHead('/notes', TITLE, DESCRIPTION),
 })
 
 // The kinds of note, biggest first, for the filter row above the wall.
@@ -128,6 +128,21 @@ function WritingIndexPage() {
       <PageClose
         title="Let Darpan run these checks for you."
         link={{ href: '/tour', label: 'Watch the four-minute tour' }}
+      />
+      <JsonLd
+        graph={[
+          webPageNode('/notes', TITLE, DESCRIPTION, 'CollectionPage'),
+          breadcrumbNode([['Notes', '/notes']]),
+          {
+            '@type': 'ItemList',
+            itemListElement: publishedEntries.map((e, i) => ({
+              '@type': 'ListItem',
+              position: i + 1,
+              name: getArticle(e.slug)?.title ?? e.title,
+              url: `${SITE_URL}/notes/${e.slug}`,
+            })),
+          },
+        ]}
       />
     </VlPage>
   )

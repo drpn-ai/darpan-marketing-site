@@ -3,8 +3,7 @@ import { writingEntries } from '@/data/writing-entries'
 import { getArticle } from '@/data/writing-content'
 import { WritingArticle } from '@/components/WritingArticle'
 import { VlPage } from '@/components/VlChrome'
-
-const SITE_URL = 'https://drpn.ai'
+import { SITE_URL, isoDate } from '@/data/site'
 
 export const Route = createFileRoute('/notes/$slug')({
   component: WritingPostPage,
@@ -37,6 +36,12 @@ export const Route = createFileRoute('/notes/$slug')({
     ]
     if (article) {
       meta.push({ name: 'keywords', content: article.keywords.join(', ') })
+    }
+    const published = entry ? isoDate(entry.date) : undefined
+    if (published) {
+      meta.push({ property: 'article:published_time', content: published })
+      const modified = (entry?.updated && isoDate(entry.updated)) || published
+      meta.push({ property: 'article:modified_time', content: modified })
     }
     return { meta, links: [{ rel: 'canonical', href: url }] }
   },

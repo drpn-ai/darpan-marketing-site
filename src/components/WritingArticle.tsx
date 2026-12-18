@@ -4,8 +4,16 @@ import type { WritingEntry } from '@/data/writing-entries'
 import { Byline } from '@/components/Byline'
 import { PageClose } from '@/components/PageClose'
 import { VlPage } from '@/components/VlChrome'
-
-const SITE_URL = 'https://drpn.ai'
+import { JsonLd } from '@/components/JsonLd'
+import {
+  APP_ID,
+  ORG_ID,
+  SITE_URL,
+  WEBSITE_ID,
+  breadcrumbNode,
+  faqNode,
+  isoDate,
+} from '@/data/site'
 
 // `code` spans render as <code>; everything else as plain text.
 function renderCode(text: string, keyPrefix: string) {
@@ -170,6 +178,11 @@ function FaqView({ faq }: { faq: FaqItem[] }) {
 
 function buildJsonLd(article: Article, entry: WritingEntry | undefined) {
   const url = `${SITE_URL}/notes/${article.slug}`
+  // Answer engines weigh freshness: the byline date is the publish date, and
+  // an entry's `updated` (set when an article is substantially revised) wins
+  // for dateModified.
+  const published = entry ? isoDate(entry.date) : undefined
+  const modified = (entry?.updated && isoDate(entry.updated)) || published
   const graph: Record<string, unknown>[] = [
     {
       '@type': 'Article',
@@ -177,27 +190,28 @@ function buildJsonLd(article: Article, entry: WritingEntry | undefined) {
       description: article.description,
       url,
       mainEntityOfPage: url,
+      ...(published ? { datePublished: published, dateModified: modified } : {}),
       author: {
         '@type': 'Person',
+        '@id': `${SITE_URL}/about#aditi`,
         name: 'Aditi Patel',
         jobTitle: 'Founder, Darpan',
+        url: `${SITE_URL}/about`,
       },
-      publisher: { '@type': 'Organization', name: 'Darpan' },
+      publisher: { '@id': ORG_ID },
+      isPartOf: { '@id': WEBSITE_ID },
+      about: { '@id': APP_ID },
+      image: `${SITE_URL}/og-card-v2.png`,
       articleSection: entry?.category ?? 'Reconciliation',
       keywords: article.keywords.join(', '),
     },
+    breadcrumbNode([
+      ['Notes', '/notes'],
+      [article.title, `/notes/${article.slug}`],
+    ]),
   ]
-  if (article.faq && article.faq.length > 0) {
-    graph.push({
-      '@type': 'FAQPage',
-      mainEntity: article.faq.map((item) => ({
-        '@type': 'Question',
-        name: item.q,
-        acceptedAnswer: { '@type': 'Answer', text: item.a },
-      })),
-    })
-  }
-  return { '@context': 'https://schema.org', '@graph': graph }
+  if (article.faq && article.faq.length > 0) graph.push(faqNode(article.faq))
+  return graph
 }
 
 export function WritingArticle({
@@ -208,9 +222,6 @@ export function WritingArticle({
   entry: WritingEntry | undefined
 }) {
   const jsonLd = buildJsonLd(article, entry)
-  // Article data is static and authored in-repo (trusted). We still escape
-  // `<` so a stray "</script>" in copy can never break out of the tag.
-  const jsonLdSafe = JSON.stringify(jsonLd).replace(/</g, '\\u003c')
   return (
     <VlPage>
       <section className="vl-band is-plain">
@@ -230,10 +241,7 @@ export function WritingArticle({
               ← All writing
             </a>
           </p>
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: jsonLdSafe }}
-          />
+          <JsonLd graph={jsonLd} />
         </article>
       </section>
       <PageClose

@@ -35,8 +35,20 @@ const JSON_LD = JSON.stringify({
       url: 'https://drpn.ai',
       logo: 'https://drpn.ai/darpan-mark.svg',
       description: DEFINITION,
-      founder: { '@type': 'Person', name: 'Aditi Patel', jobTitle: 'Founder' },
-      sameAs: ['https://www.linkedin.com/company/drpn-ai'],
+      founder: {
+        '@type': 'Person',
+        '@id': 'https://drpn.ai/about#aditi',
+        name: 'Aditi Patel',
+        jobTitle: 'Founder',
+      },
+      // Profiles of this same Darpan, so answer engines can tell it apart from
+      // other things called Darpan. Only add accounts the company runs.
+      sameAs: [
+        'https://www.linkedin.com/company/drpn-ai',
+        'https://github.com/drpn-ai',
+        'https://docs.drpn.ai',
+        'https://developers.drpn.ai',
+      ],
     },
     {
       '@type': 'WebSite',

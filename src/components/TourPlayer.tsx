@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react'
 // the stop being shown lights up as the video plays.
 // preload="none" keeps the 8.4 MB file off the wire until someone presses play
 // or picks a stop; the poster carries the first impression. No audio track.
-const ACTS = [
+export const ACTS = [
   {
     k: 'Act one',
     name: 'Build it in plain words',
@@ -65,10 +65,10 @@ const ACTS = [
   },
 ] as const
 
-const STOPS = ACTS.flatMap((act, ai) =>
+export const STOPS = ACTS.flatMap((act, ai) =>
   act.stops.map((s) => ({ ...s, act: ai })),
 )
-const END = 229 // the video's length in seconds
+export const END = 229 // the video's length in seconds
 const endOf = (i: number) => STOPS[i + 1]?.t ?? END
 
 const clock = (t: number) =>

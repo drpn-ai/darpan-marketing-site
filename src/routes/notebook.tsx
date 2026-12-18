@@ -14,6 +14,12 @@ import { LinkedinLogo } from '@phosphor-icons/react'
 // redesign now living at /. This is a faithful copy of the prior index route.
 export const Route = createFileRoute('/notebook')({
   component: NotebookHome,
+  // A design comparison, not a page to be found: kept out of search and
+  // answer engines (and out of sitemap.xml), with / as the page it stands for.
+  head: () => ({
+    meta: [{ name: 'robots', content: 'noindex, follow' }],
+    links: [{ rel: 'canonical', href: 'https://drpn.ai/' }],
+  }),
 })
 
 const notebookNav = [

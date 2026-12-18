@@ -18,6 +18,9 @@ export type SystemPair = {
   reads: ReadonlyArray<{ system: string; records: string }>
   statements: readonly string[]
   exampleBreak: BreakItem
+  // Buyer questions for this pair, answered from the facts above. Shown on the
+  // page and sent as FAQPage JSON-LD, so the two can't drift.
+  faq: ReadonlyArray<{ q: string; a: string }>
 }
 
 export const PAIRS: readonly SystemPair[] = [
@@ -28,6 +31,20 @@ export const PAIRS: readonly SystemPair[] = [
     description:
       'Darpan checks every day that what Shopify completes — exchanges, refunds, store credit — reached NetSuite at the same amount, and keeps each break listed until it is fixed.',
     summary: 'Exchanges, refunds and store credit that never reached the ERP.',
+    faq: [
+      {
+        q: 'How do I know every Shopify order reached NetSuite?',
+        a: 'Darpan reads both systems every morning and checks each order, return, exchange, refund and store credit against NetSuite. Each one that is missing, or booked at a different amount, is listed with the team that owns the fix.',
+      },
+      {
+        q: 'How soon does a missed exchange show up?',
+        a: 'The morning after it happens. It stays on the list until a later check sees it in NetSuite.',
+      },
+      {
+        q: 'Does Darpan change anything in Shopify or NetSuite?',
+        a: 'No. It only reads Shopify and NetSuite. Your team fixes each break at its source, and the next morning’s check closes it.',
+      },
+    ],
     reads: [
       {
         system: 'Shopify',
@@ -62,6 +79,20 @@ export const PAIRS: readonly SystemPair[] = [
     description:
       'Darpan checks every day that what HotWax Commerce fulfils, completes and takes back is in NetSuite, billed and closed, and keeps each break listed until it is fixed.',
     summary: 'Fulfilled orders, store sales and returns the ERP never saw.',
+    faq: [
+      {
+        q: 'How do I find orders HotWax completed that NetSuite never billed?',
+        a: 'Darpan reads HotWax Commerce and NetSuite every morning and checks that every item HotWax completes is billed in NetSuite. Each one that isn’t is listed with the team that owns the fix and, where Darpan can name one, the cause.',
+      },
+      {
+        q: 'Does it cover store sales and returns?',
+        a: 'Yes. It checks that every store sale carries its store in NetSuite, that every return reaches NetSuite, and that an exchange item handed over at a store is booked at that store.',
+      },
+      {
+        q: 'Does Darpan change anything in HotWax or NetSuite?',
+        a: 'No. It only reads HotWax and NetSuite. Your team fixes each break at its source, and the next morning’s check closes it.',
+      },
+    ],
     reads: [
       {
         system: 'HotWax Commerce',
@@ -95,6 +126,20 @@ export const PAIRS: readonly SystemPair[] = [
     description:
       'Darpan checks every day that every Shopify order and payment reached HotWax Commerce, and that what HotWax completes shows as fulfilled in Shopify.',
     summary: 'Orders and payments that dropped between storefront and OMS.',
+    faq: [
+      {
+        q: 'How do I know every Shopify order reached HotWax?',
+        a: 'Darpan reads both systems every morning and checks that every Shopify order is in HotWax Commerce with its payment. An order that missed is listed the next morning with the team that owns the fix.',
+      },
+      {
+        q: 'Does it check the way back, from HotWax to Shopify?',
+        a: 'Yes. Every order HotWax completes should show as fulfilled in Shopify, and one that doesn’t is listed too.',
+      },
+      {
+        q: 'Does Darpan change anything in Shopify or HotWax?',
+        a: 'No. It only reads Shopify and HotWax. Your team fixes each break at its source, and the next morning’s check closes it.',
+      },
+    ],
     reads: [
       { system: 'Shopify', records: 'orders, payments and fulfilments' },
       { system: 'HotWax Commerce', records: 'orders, payments and shipments' },
@@ -118,6 +163,20 @@ export const PAIRS: readonly SystemPair[] = [
     description:
       'Point Darpan at a MySQL, PostgreSQL or IBM Db2 database through a read-only account, or at CSV and JSON files over SFTP, and write your own statements about what must line up.',
     summary: 'A SELECT or a file on each side; you write the statements.',
+    faq: [
+      {
+        q: 'Which databases and files can Darpan read?',
+        a: 'MySQL, PostgreSQL and IBM Db2, through a read-only account and a SELECT you write, and CSV or JSON files dropped in an SFTP folder.',
+      },
+      {
+        q: 'Who decides what must line up?',
+        a: 'You do. Write each rule as one plain sentence, such as “every shipment in the carrier file belongs to an order we have”, and approve the check Darpan’s agent builds from it.',
+      },
+      {
+        q: 'Does Darpan write to my database?',
+        a: 'No. It connects through a read-only account and only runs the SELECT you give it.',
+      },
+    ],
     reads: [
       {
         system: 'MySQL, PostgreSQL or IBM Db2',

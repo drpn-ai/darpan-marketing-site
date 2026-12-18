@@ -1,6 +1,8 @@
 export type WritingEntry = {
   slug: string
   date: string
+  // Set when an article is substantially revised; feeds dateModified.
+  updated?: string
   category: string
   title: string
   meta: string

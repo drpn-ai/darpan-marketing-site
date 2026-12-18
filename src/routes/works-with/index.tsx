@@ -1,21 +1,21 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { PageClose } from '@/components/PageClose'
 import { VlPage } from '@/components/VlChrome'
-import { SYSTEM_GROUPS } from '@/data/works-with'
+import { PAIRS, SYSTEM_GROUPS } from '@/data/works-with'
 import { AiSetup } from '@/components/AiSetup'
-import { WALKTHROUGH_HREF, pageHead } from '@/data/site'
+import { JsonLd } from '@/components/JsonLd'
+import { SITE_URL, WALKTHROUGH_HREF, breadcrumbNode, pageHead, webPageNode } from '@/data/site'
 import { HeroFacts } from '@/components/HeroFacts'
 import { ConnectPicture } from '@/components/HeroPictures'
 import { useReveal } from '@/components/useReveal'
 
+const TITLE = 'Integrations — Darpan'
+const DESCRIPTION =
+  'Darpan reads the storefront, order system, ERP and databases you already run, and works with Claude, ChatGPT, Gemini and any AI assistant that speaks MCP.'
+
 export const Route = createFileRoute('/works-with/')({
   component: WorksWithPage,
-  head: () =>
-    pageHead(
-      '/works-with',
-      'Integrations — Darpan',
-      'Darpan reads the storefront, order system, ERP and databases you already run, and works with Claude, ChatGPT, Gemini and any AI assistant that speaks MCP.',
-    ),
+  head: () => pageHead('/works-with', TITLE, DESCRIPTION),
 })
 
 function WorksWithPage() {
@@ -93,6 +93,21 @@ function WorksWithPage() {
       <PageClose
         title="See your systems side by side."
         link={{ href: '/tour', label: 'Watch the four-minute tour' }}
+      />
+      <JsonLd
+        graph={[
+          webPageNode('/works-with', TITLE, DESCRIPTION, 'CollectionPage'),
+          breadcrumbNode([['Integrations', '/works-with']]),
+          {
+            '@type': 'ItemList',
+            itemListElement: PAIRS.map((p, i) => ({
+              '@type': 'ListItem',
+              position: i + 1,
+              name: p.name,
+              url: `${SITE_URL}/works-with/${p.slug}`,
+            })),
+          },
+        ]}
       />
     </VlPage>
   )

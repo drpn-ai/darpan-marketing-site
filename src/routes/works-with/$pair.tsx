@@ -3,7 +3,8 @@ import { PageClose } from '@/components/PageClose'
 import { VlPage } from '@/components/VlChrome'
 import { BreakList } from '@/components/BreakList'
 import { findPair } from '@/data/works-with'
-import { pageHead } from '@/data/site'
+import { JsonLd } from '@/components/JsonLd'
+import { breadcrumbNode, faqNode, pageHead, webPageNode } from '@/data/site'
 
 export const Route = createFileRoute('/works-with/$pair')({
   component: PairPage,
@@ -27,6 +28,7 @@ function PairPage() {
   const { pair: slug } = Route.useParams()
   const pair = findPair(slug)
   if (!pair) return null
+  const path = `/works-with/${pair.slug}`
 
   return (
     <VlPage>
@@ -71,9 +73,37 @@ function PairPage() {
           </div>
         </div>
       </section>
+      <section className="vl-band" aria-labelledby="pair-faq-heading">
+        <div className="vl-wrap">
+          <div className="vl-sec-head">
+            <span className="vl-kicker">Questions</span>
+            <h2 className="vl-h2" id="pair-faq-heading">
+              What teams ask about {pair.name}.
+            </h2>
+          </div>
+          <dl className="vl-faq">
+            {pair.faq.map((f) => (
+              <div key={f.q}>
+                <dt>{f.q}</dt>
+                <dd>{f.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
       <PageClose
         title="See your systems side by side."
         link={{ href: '/tour', label: 'Watch the four-minute tour' }}
+      />
+      <JsonLd
+        graph={[
+          webPageNode(path, `${pair.name} — Darpan`, pair.description),
+          breadcrumbNode([
+            ['Integrations', '/works-with'],
+            [pair.name, path],
+          ]),
+          faqNode(pair.faq),
+        ]}
       />
     </VlPage>
   )

@@ -8,20 +8,20 @@ import {
 } from '@/components/security/SecurityVisuals'
 import { useReveal } from '@/components/useReveal'
 import { VlPage } from '@/components/VlChrome'
-import { CONNECTORS, WALKTHROUGH_HREF, pageHead } from '@/data/site'
+import { JsonLd } from '@/components/JsonLd'
+import { CONNECTORS, WALKTHROUGH_HREF, breadcrumbNode, pageHead, webPageNode } from '@/data/site'
 import { HeroFacts } from '@/components/HeroFacts'
 import { ReviewPicture } from '@/components/HeroPictures'
 
 // Facts only: every line here traces to the Facts register in
 // docs/superpowers/specs/2026-10-29-drpn-site-rethink-design.md.
+const TITLE = 'Security — Darpan'
+const DESCRIPTION =
+  'What Darpan reads, what it never changes, how credentials are stored and how each company’s data is kept to itself.'
+
 export const Route = createFileRoute('/security')({
   component: SecurityPage,
-  head: () =>
-    pageHead(
-      '/security',
-      'Security — Darpan',
-      'What Darpan reads, what it never changes, how credentials are stored and how each company’s data is kept to itself.',
-    ),
+  head: () => pageHead('/security', TITLE, DESCRIPTION),
 })
 
 // Six promises in three pairs, one band each with a picture. Two-factor
@@ -185,6 +185,12 @@ function SecurityPage() {
           label: 'Read the docs',
           external: true,
         }}
+      />
+      <JsonLd
+        graph={[
+          webPageNode('/security', TITLE, DESCRIPTION, 'WebPage'),
+          breadcrumbNode([['Security', '/security']]),
+        ]}
       />
     </VlPage>
   )

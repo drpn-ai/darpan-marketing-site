@@ -5,19 +5,19 @@ import { VlPage } from '@/components/VlChrome'
 import { StoryVisual } from '@/components/about/StoryVisual'
 import { useActiveBeat } from '@/components/about/useActiveBeat'
 import { useReveal } from '@/components/useReveal'
-import { pageHead } from '@/data/site'
+import { JsonLd } from '@/components/JsonLd'
+import { ORG_ID, SITE_URL, breadcrumbNode, pageHead, webPageNode } from '@/data/site'
 
 // Why Darpan exists, in Aditi Patel's words (2026-11-16): the founder story in
 // full (the home page carries a short version), what it taught us, and where
 // Darpan is today. Every claim is in the Facts register.
+const TITLE = 'About — Darpan'
+const DESCRIPTION =
+  'Darpan means mirror: every day it holds your systems up side by side, so your team sees each break the day it starts. Aditi Patel built it after closing the month by hand.'
+
 export const Route = createFileRoute('/about')({
   component: AboutPage,
-  head: () =>
-    pageHead(
-      '/about',
-      'About — Darpan',
-      'Darpan means mirror: every day it holds your systems up side by side, so your team sees each break the day it starts. Aditi Patel built it after closing the month by hand.',
-    ),
+  head: () => pageHead('/about', TITLE, DESCRIPTION),
 })
 
 const LINKEDIN = 'https://www.linkedin.com/company/drpn-ai'
@@ -219,6 +219,20 @@ function AboutPage() {
           external: true,
         }}
       ></PageClose>
+      <JsonLd
+        graph={[
+          webPageNode('/about', TITLE, DESCRIPTION, 'AboutPage'),
+          breadcrumbNode([['About', '/about']]),
+          {
+            '@type': 'Person',
+            '@id': `${SITE_URL}/about#aditi`,
+            name: 'Aditi Patel',
+            jobTitle: 'Founder',
+            worksFor: { '@id': ORG_ID },
+            url: `${SITE_URL}/about`,
+          },
+        ]}
+      />
     </VlPage>
   )
 }

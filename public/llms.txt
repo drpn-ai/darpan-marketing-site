@@ -18,12 +18,38 @@ Darpan is for operations teams running a storefront, an order management system 
 
 - [How it works](https://drpn.ai/#how): from a plain-words business story to daily checks
 - [Integrations](https://drpn.ai/works-with): the storefronts, order systems, ERPs, payments, warehouses, databases and files Darpan reads, what it checks for each pair, and the AI assistants (Claude, ChatGPT, Gemini, Cursor, any MCP client) that use Darpan through its CLI
-- [Tour](https://drpn.ai/tour): a three-minute video: a team describes how its systems should line up in plain words, Darpan's agent turns that into checks, and the checks find every break with the team that owns it.
+- [Shopify and NetSuite](https://drpn.ai/works-with/shopify-netsuite): checks every day that what Shopify completes (exchanges, refunds, store credit) reached NetSuite at the same amount
+- [HotWax and NetSuite](https://drpn.ai/works-with/hotwax-netsuite): checks every day that what HotWax Commerce fulfils, completes and takes back is in NetSuite, billed and closed
+- [Shopify and HotWax](https://drpn.ai/works-with/shopify-hotwax): checks every day that every Shopify order and payment reached HotWax Commerce, and that what HotWax completes shows as fulfilled in Shopify
+- [Databases and files](https://drpn.ai/works-with/databases-and-files): MySQL, PostgreSQL or IBM Db2 through a read-only account, or CSV and JSON files over SFTP, checked against statements you write
+- [Tour](https://drpn.ai/tour): a four-minute video: a team describes how its systems should line up in plain words, Darpan's agent turns that into checks, and the checks find every break with the team that owns it.
 - [Agent](https://drpn.ai/agent): Darpan's agent (writes checks from plain words, explains each break, learns from the team, works in Claude, ChatGPT and Gemini through the CLI) and the brain behind it: one read per system, one picture per order, causes written once, questions asked only when they matter
 - [About](https://drpn.ai/about): why Darpan exists, in founder Aditi Patel's words: three nights at one month-end close, what they taught, and where Darpan runs today
 - [Security](https://drpn.ai/security): what Darpan reads, what it never changes, how credentials and each company's data are kept
 - [Notes](https://drpn.ai/notes): where systems drift, and what to do about it
 - [Talk to us](https://drpn.ai/talk): ask for a walkthrough
+
+## Notes
+
+Guides on where systems drift and how to check them, by Aditi Patel.
+
+- [Build your first daily check with the AI you already use](https://drpn.ai/notes/build-a-daily-check-with-your-own-ai)
+- [One-way or two-way sync? First decide which system wins](https://drpn.ai/notes/one-way-vs-two-way-sync-explained)
+- [Moving off spreadsheets: a migration checklist that proves nothing got lost](https://drpn.ai/notes/spreadsheet-to-system-migration-checklist)
+- [Inventory cycle counts: keeping the shelf, the storefront, and the books lined up](https://drpn.ai/notes/inventory-reconciliation-cycle-counts)
+- [Your integration ran clean and still dropped records: catching the orders that never made it across](https://drpn.ai/notes/reconcile-your-integration-dropped-records)
+- [Why inventory oversells across Shopify, Amazon, and your 3PL — and how to stop it](https://drpn.ai/notes/3pl-inventory-sync-oversells)
+- [Matching Shopify orders to your ERP: the fields that drift](https://drpn.ai/notes/reconcile-shopify-orders-against-your-erp)
+- [NetSuite inventory and the GL: where they stop lining up](https://drpn.ai/notes/netsuite-reconciliation-inventory-and-gl)
+- [Matching your OMS against the storefront, the ERP, and the warehouse](https://drpn.ai/notes/reconcile-your-oms-against-the-source-of-truth)
+- [Compare two files in Excel with XLOOKUP, the right way](https://drpn.ai/notes/reconcile-two-files-in-excel-with-xlookup)
+- [How to compare two systems by hand: a repeatable method](https://drpn.ai/notes/how-to-reconcile-two-systems-by-hand)
+- [A copy-paste prompt pack for matching two files (the directions AI actually needs)](https://drpn.ai/notes/reconciliation-prompt-pack)
+- [Amazon settlements: matching disbursements to your ERP when the reserve hides the rest](https://drpn.ai/notes/amazon-settlement-reconciliation)
+- [Marketplace payouts: the clearing account that makes every platform tie out](https://drpn.ai/notes/marketplace-payout-reconciliation)
+- [Multi-currency mismatches: telling an FX difference from a real one](https://drpn.ai/notes/multi-currency-reconciliation)
+- [CSV gotchas that silently break a comparison: encoding, delimiters, and mangled IDs](https://drpn.ai/notes/csv-gotchas-encoding-delimiters)
+- [Fuzzy matching records: catching the duplicate the invoice number hides](https://drpn.ai/notes/fuzzy-matching-records)
 
 ## Docs
 

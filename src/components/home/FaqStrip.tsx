@@ -18,6 +18,18 @@ export const FAQ = [
     q: 'What if a check is wrong?',
     a: 'Edit the sentence it checks. Each check is one plain statement, not code.',
   },
+  {
+    q: 'What does it catch?',
+    a: 'Orders that never reached NetSuite, store returns credited at the counter but never received back, cancelled orders that still shipped or were still charged, and refunds the ERP never saw.',
+  },
+  {
+    q: 'How is it different from an integration?',
+    a: 'An integration moves the record and reports that the hand-off worked. Darpan checks the result the next morning, in every system, and names who fixes each miss.',
+  },
+  {
+    q: 'How is it different from month-end close tools?',
+    a: 'Those match the books once a month for accounting. Darpan checks each order’s journey every day for the ops team, so a miss is fixed at its source while its cause is fresh.',
+  },
 ] as const
 
 export function FaqStrip() {
